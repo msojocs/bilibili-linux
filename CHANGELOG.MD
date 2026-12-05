@@ -1,3 +1,6 @@
+# v1.21.0-2 / 2026-12-04
+- bilibili: update to v1.21.0.5282
+
 # v1.21.0-1 / 2026-11-27
 - bilibili: update to v1.21.0.5258
 - chore: 移除icursor-tool
