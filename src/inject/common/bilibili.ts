@@ -5,6 +5,31 @@ import fs from "fs";
 import { app, session } from "electron";
 
 const log = createLogger("Bilibili");
+
+// Chromium rejects e.g. <img src="*.svg"> when Content-Type is missing
+const MIME_TYPES: Record<string, string> = {
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".html": "text/html; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".otf": "font/otf",
+  ".mp3": "audio/mpeg",
+  ".wav": "audio/wav",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".wasm": "application/wasm",
+};
 export const createBilibiliServer = () => {
   // 创建https服务器
   const server = https.createServer(
@@ -18,8 +43,9 @@ export const createBilibiliServer = () => {
         const url = req.url?.split("?")[0];
         const p = path.resolve(renderPath, `.${url}`);
         log.info(url);
-        if (url?.endsWith(".js")) {
-          res.setHeader("Content-Type", "application/javascript; charset=utf-8");
+        const mime = MIME_TYPES[path.extname(p).toLowerCase()];
+        if (mime) {
+          res.setHeader("Content-Type", mime);
         }
         if (!fs.existsSync(p)) {
           res.writeHead(404);
