@@ -1,3 +1,6 @@
+# v1.21.2-1 / 2026-12-17
+- bilibili: update to v1.21.2.5347
+
 # v1.21.1-1 / 2026-12-12
 - bilibili: update to v1.21.1.5306
 
