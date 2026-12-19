@@ -4,6 +4,11 @@ import { electronOverwrite, hookIsPackaged, initializeGlobalData, nodeJsOverWrit
 import { registerGithubUpdater } from "./common/update";
 import { createLogger, Logger } from "../common/log";
 (() => {
+  if (!app.requestSingleInstanceLock()) {
+    app.quit()
+    return
+  }
+
   const log = createLogger('Index')
   Logger.moduleName = 'Index'
   parseElectronFlag()
