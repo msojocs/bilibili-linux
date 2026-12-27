@@ -1,3 +1,8 @@
+// 播放器溢出层继承的 no-drag 会覆盖精选页顶栏和侧栏的拖动区域。
+.app_selected--wrapper :is(.bili-danmaku-x-dm-rotate, .bpx-player-ending-backdrop) {
+  -webkit-app-region: initial !important;
+}
+
 body[lang="en"] {
   bili-comments::part(options) {
     width: 200px;
